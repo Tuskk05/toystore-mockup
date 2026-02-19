@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme {
+  /* ELS NOSTRES COLORS PERSONALITZATS */
+  --color-toy-bg: #F9F9F7;       /* Beix suau de fons */
+  --color-toy-green: #A6C4B0;    /* Verd sàlvia */
+  --color-toy-blue: #B4C5C9;     /* Blau grisós */
+  --color-toy-dark: #4A4A4A;     /* Gris fosc elegant */
+  --color-toy-white: #FFFFFF;
+
+  /* FONTS */
+  --font-sans: "Quicksand", sans-serif;
+
+  /* CANTONADES RODONES (Les farem servir com rounded-3xl) */
+  --radius-3xl: 2rem; 
+}
+
+/* Això aplica la font i el color de fons a tota la web per defecte */
+body {
+  background-color: var(--color-toy-bg);
+  color: var(--color-toy-dark);
+  font-family: var(--font-sans);
+}
