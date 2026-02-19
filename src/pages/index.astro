@@ -1,52 +1,62 @@
 ---
-import ProductCard from '../components/ProductCard.astro';
-import HorariStatus from '../components/HorariStatus.astro';
-import productes from '../data/productes.json';
+// IMPORTACIONS CLAU
+import '../styles/global.css'; 
+import CategoryCard from '../components/ProductCard.astro';
+import categories from '../data/categories.json';
 ---
 
 <html lang="ca">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Forn de Barri - Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ToyStore - Mockup</title>
+    <!-- Font Quicksand de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-gray-50 font-sans text-gray-900">
+  
+  <body class="antialiased pb-20">
     
     <!-- HEADER -->
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <h1 class="text-2xl font-black tracking-tight text-gray-900 uppercase">
-          🍞 Forn del Barri
-        </h1>
-        <HorariStatus />
+    <nav class="max-w-md mx-auto sm:max-w-4xl px-6 py-6 flex justify-between items-center">
+      <button class="text-2xl text-gray-400 sm:hidden">☰</button>
+      <div class="text-3xl font-bold tracking-tight text-toy-green lowercase">toystore</div>
+      <div class="flex gap-4 text-gray-400">
+        <span class="text-xl">🔍</span>
+        <span class="text-xl relative">🛒<span class="absolute -top-1 -right-1 bg-toy-green text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span></span>
       </div>
-    </header>
+    </nav>
 
-    <main class="max-w-6xl mx-auto px-4 py-12">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="text-4xl font-bold mb-4">Pa artesà, com el d'abans</h2>
-        <p class="text-lg text-gray-600">Elaborat cada matinada al nostre obrador amb farines de proximitat.</p>
-      </div>
+    <main class="max-w-md mx-auto sm:max-w-4xl px-4">
       
-      <!-- LLISTA DE PRODUCTES -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {productes.map((producte) => (
-          <ProductCard 
-            nom={producte.nom}
-            preu={producte.preu}
-            descripcio={producte.descripcio}
-            imatge={producte.imatge}
+      <!-- HERO IMAGE (Foto gran) -->
+      <section class="mb-8 relative group">
+        <div class="w-full h-64 sm:h-96 rounded-3xl overflow-hidden shadow-sm relative">
+          <img 
+            src="https://images.unsplash.com/photo-1515488042361-25f4682ae2c9?auto=format&fit=crop&w=1200&q=80" 
+            alt="Hero" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/50 to-transparent">
+            <h2 class="text-white text-3xl font-bold">Noves Arribades</h2>
+            <p class="text-white/90 text-sm">Fusta 100% ecològica</p>
+          </div>
+        </div>
+      </section>
+      
+      <!-- GRID DE TARGETES -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {categories.map((cat) => (
+          <CategoryCard 
+            titol={cat.titol}
+            descripcio={cat.descripcio}
+            color={cat.color}
+            imatge={cat.imatge}
           />
         ))}
-      </div>
+      </section>
+
     </main>
-
-    <!-- FOOTER -->
-    <footer class="bg-gray-900 text-white py-12 mt-12">
-      <div class="max-w-6xl mx-auto px-4 text-center">
-        <p class="opacity-75">© 2024 Forn del Barri. Creat per Estudiant Informàtic.</p>
-      </div>
-    </footer>
-
   </body>
 </html>
