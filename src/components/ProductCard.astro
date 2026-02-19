@@ -1,26 +1,33 @@
 ---
-const { nom, preu, descripcio, imatge } = Astro.props;
+interface Props {
+  titol: string;
+  descripcio: string;
+  color: string;
+  imatge: string;
+}
+
+const { titol, descripcio, color, imatge } = Astro.props;
 ---
 
-<article class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 border border-gray-100">
-  <div class="relative h-48 w-full">
+<article class={`${color} rounded-3xl p-6 flex items-center justify-between gap-4 shadow-sm hover:shadow-md transition-all cursor-pointer group`}>
+  
+  <!-- Text -->
+  <div class="flex-1 text-white">
+    <h3 class="text-2xl font-bold mb-1 leading-tight">{titol}</h3>
+    <p class="text-white/90 text-sm mb-4 font-medium hidden sm:block">{descripcio}</p>
+    
+    <span class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold py-2 px-4 rounded-full transition-colors backdrop-blur-sm inline-block">
+      Veure col·lecció
+    </span>
+  </div>
+
+  <!-- Imatge -->
+  <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-2xl p-1 shadow-inner shrink-0 rotate-3 group-hover:rotate-6 transition-transform duration-300">
     <img 
       src={imatge} 
-      alt={nom} 
-      class="absolute h-full w-full object-cover"
-      loading="lazy"
+      alt={titol} 
+      class="w-full h-full object-cover rounded-xl"
     />
   </div>
-  <div class="p-5">
-    <div class="flex justify-between items-baseline mb-2">
-      <h3 class="text-xl font-bold text-gray-800">{nom}</h3>
-      <span class="text-lg font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">{preu}</span>
-    </div>
-    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
-      {descripcio}
-    </p>
-    <button class="w-full bg-gray-900 text-white py-2 rounded-lg font-medium hover:bg-gray-700 transition-colors">
-      Reservar per WhatsApp
-    </button>
-  </div>
+
 </article>
