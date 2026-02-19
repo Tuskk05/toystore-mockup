@@ -1,16 +1,15 @@
 ---
-// IMPORTACIONS CLAU
 import '../styles/global.css'; 
 import CategoryCard from '../components/ProductCard.astro';
 import categories from '../data/categories.json';
+import destacats from '../data/destacats.json';
 ---
 
-<html lang="ca">
+<html lang="ca" class="scroll-smooth"> <!-- scroll-smooth fa que baixi a poc a poc -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ToyStore - Mockup</title>
-    <!-- Font Quicksand de Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,34 +18,35 @@ import categories from '../data/categories.json';
   <body class="antialiased pb-20">
     
     <!-- HEADER -->
-    <nav class="max-w-md mx-auto sm:max-w-4xl px-6 py-6 flex justify-between items-center">
+    <nav class="max-w-4xl mx-auto px-6 py-6 flex justify-between items-center sticky top-0 bg-toy-bg/80 backdrop-blur-md z-50">
       <button class="text-2xl text-gray-400 sm:hidden">☰</button>
-      <div class="text-3xl font-bold tracking-tight text-toy-green lowercase">toystore</div>
+      <div class="text-3xl font-bold tracking-tight text-toy-green lowercase cursor-pointer">toystore</div>
       <div class="flex gap-4 text-gray-400">
-        <span class="text-xl">🔍</span>
-        <span class="text-xl relative">🛒<span class="absolute -top-1 -right-1 bg-toy-green text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span></span>
+        <span class="text-xl cursor-pointer">🔍</span>
+        <span class="text-xl relative cursor-pointer">🛒<span class="absolute -top-1 -right-1 bg-toy-green text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span></span>
       </div>
     </nav>
 
-    <main class="max-w-md mx-auto sm:max-w-4xl px-4">
+    <main class="max-w-4xl mx-auto px-4">
       
-      <!-- HERO IMAGE (Foto gran) -->
-      <section class="mb-8 relative group">
-        <div class="w-full h-64 sm:h-96 rounded-3xl overflow-hidden shadow-sm relative">
+      <!-- HERO IMAGE ARREGLADA -->
+      <section class="mb-8 relative group cursor-pointer">
+        <div class="w-full h-64 sm:h-96 rounded-3xl overflow-hidden shadow-sm relative bg-gray-200">
+          <!-- Nova imatge molt fiable -->
           <img 
-            src="https://veuanoia.cat/wp-content/uploads/2021/12/37294.jpg" 
-            alt="Hero" 
+            src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1200&q=80" 
+            alt="Hero Joguines" 
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
-          <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/50 to-transparent">
-            <h2 class="text-white text-3xl font-bold">Noves Arribades</h2>
-            <p class="text-white/90 text-sm">Fusta 100% ecològica</p>
+          <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/60 to-transparent">
+            <h2 class="text-white text-3xl font-bold mb-1">Nova Col·lecció Estiu</h2>
+            <p class="text-white/90 text-sm font-medium">Fusta sostenible i pintures a l'aigua.</p>
           </div>
         </div>
       </section>
       
-      <!-- GRID DE TARGETES -->
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- CATEGORIES -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
         {categories.map((cat) => (
           <CategoryCard 
             titol={cat.titol}
@@ -55,6 +55,28 @@ import categories from '../data/categories.json';
             imatge={cat.imatge}
           />
         ))}
+      </section>
+
+      <!-- SECCIÓ DE PRODUCTES (BOTIGA) -->
+      <!-- L'ID "botiga" permet que els botons baixin fins aquí -->
+      <section id="botiga" class="pt-8">
+        <div class="flex justify-between items-end mb-6">
+          <h3 class="text-2xl font-bold text-toy-dark">Els més venuts</h3>
+          <a href="#" class="text-toy-green font-bold text-sm underline">Veure tot</a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {destacats.map((prod) => (
+            <div class="bg-white p-3 rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+              <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 mb-3 relative">
+                <img src={prod.imatge} alt={prod.nom} class="w-full h-full object-cover" />
+                <button class="absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow text-toy-green hover:bg-toy-green hover:text-white transition-colors">+</button>
+              </div>
+              <h4 class="font-bold text-toy-dark text-sm truncate">{prod.nom}</h4>
+              <p class="text-toy-green font-bold text-sm">{prod.preu}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
     </main>
