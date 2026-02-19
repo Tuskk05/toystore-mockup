@@ -10,90 +10,223 @@ import destacats from '../data/destacats.json';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ToyStore - Mockup</title>
+    <title>Joguines Pardo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   </head>
 
-  <body class="antialiased bg-white text-toy-dark">
+  <body class="antialiased bg-white text-toy-dark overflow-x-hidden font-sans">
     
-    <div class="bg-toy-green text-white text-xs font-bold text-center py-2 px-4 tracking-wide">
-      ENVIAMENTS GRATUÏTS A PARTIR DE 50€ 🌿
+    <!-- BARRA SUPERIOR -->
+    <div class="bg-toy-green text-white text-[10px] sm:text-xs font-bold text-center py-2.5 px-6 tracking-[0.2em] uppercase w-full">
+      🌿 Joguines per infants • Reserves i comandes • Compra local
     </div>
 
-    <!-- Header -->
-    <nav class="border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur-sm z-40">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex justify-between items-center">
-        <button id="menu-btn" class="md:hidden text-gray-600 p-2">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
-        </button>
-        <a href="#" class="text-3xl font-bold tracking-tight text-toy-green lowercase">toystore</a>
-        <div class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-500">
-          <a href="#" class="text-toy-dark">Home</a>
-          <a href="#botiga" class="hover:text-toy-green">Shop</a>
-          <a href="#" class="hover:text-toy-green">Store</a>
-          <a href="#" class="hover:text-toy-green">Blog</a>
+    <!-- HEADER -->
+    <nav class="border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur-md z-40 w-full">
+      <div class="w-full px-6 sm:px-12 h-28 flex justify-between items-center gap-6">
+        <div class="flex items-center gap-8 shrink-0">
+          <button id="menu-btn" class="flex items-center gap-3 bg-toy-dark text-white py-3 px-6 rounded-2xl hover:bg-toy-green transition-all shadow-lg shadow-toy-dark/10">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+            <span class="hidden xl:block text-[11px] font-bold uppercase tracking-widest">Menú</span>
+          </button>
+          <a href="/" class="text-4xl sm:text-6xl font-bold tracking-tighter text-toy-green lowercase leading-none">
+            Joguines Pardo
+          </a>
         </div>
-        <div class="flex items-center gap-5 text-gray-400">
-          <button class="hover:text-toy-green"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg></button>
-          <button class="relative hover:text-toy-green"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg><span class="absolute -top-1 -right-1 bg-[#C88EA7] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span></button>
+
+        <div class="hidden lg:flex flex-1 items-center gap-10 ml-10">
+          <div class="flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 whitespace-nowrap">
+            <a href="#" class="text-toy-dark border-b-2 border-toy-green pb-1">Inici</a>
+            <a href="#botiga" class="hover:text-toy-green transition-colors pb-1">Botiga</a>
+            <a href="#" class="hover:text-toy-green transition-colors pb-1">Blog</a>
+            <a href="#" class="hover:text-toy-green transition-colors pb-1">Contacte</a>
+          </div>
+          <div class="relative flex-1 max-w-xl group">
+            <input type="text" placeholder="Busca la joguina perfecta..." class="w-full bg-toy-bg/50 border-2 border-transparent rounded-2xl py-3 px-6 pl-12 text-sm focus:bg-white focus:border-toy-green/30 transition-all outline-none" />
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-300 group-focus-within:text-toy-green transition-colors"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+          </div>
+        </div>
+
+        <div class="shrink-0">
+          <button class="relative text-gray-400 hover:text-toy-green transition-colors p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>
+            <span class="absolute top-0 right-0 bg-[#C88EA7] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">2</span>
+          </button>
         </div>
       </div>
     </nav>
 
-    <!-- Menú Mòbil -->
-    <div id="mobile-menu" class="fixed inset-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden">
-      <div class="absolute inset-0 bg-black/50" id="menu-backdrop"></div>
-      <div class="relative bg-white w-3/4 h-full shadow-xl p-6 flex flex-col"><button id="close-menu" class="self-end text-2xl text-gray-400 mb-8">✕</button><nav class="flex flex-col gap-6 text-xl font-bold text-gray-600"><a href="#" class="text-toy-green">Home</a><a href="#botiga">Shop</a><a href="#">Categories</a><a href="#">Contacte</a></nav><div class="mt-auto bg-toy-bg p-4 rounded-xl"><p class="text-sm text-center text-gray-500">📍 Carrer Major, 12<br>Barcelona</p></div></div>
+    <!-- MENÚ LATERAL -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 pointer-events-none overflow-hidden">
+      <div id="menu-backdrop" class="absolute inset-0 bg-toy-dark/40 backdrop-blur-sm opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+      <div id="menu-drawer" class="absolute left-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl -translate-x-full transition-transform duration-500 ease-out pointer-events-auto flex flex-col p-10 font-sans">
+        <div class="flex justify-between items-center mb-12">
+          <span class="text-toy-green font-bold uppercase tracking-widest text-xs">Menú</span>
+          <button id="close-menu" class="text-toy-dark hover:rotate-90 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-8 h-8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        
+        <nav class="flex flex-col gap-6 text-2xl font-bold text-toy-dark">
+            <a href="#" class="hover:text-toy-green transition-colors">Inici</a>
+            <a href="#botiga" class="hover:text-toy-green transition-colors close-on-click">La Botiga</a>
+            
+            <!-- CORRECCIÓ: Acordió de categories dinàmic (mostra totes) -->
+            <div>
+              <button id="drawer-categories-btn" class="flex justify-between items-center w-full text-left hover:text-toy-green transition-colors">
+                Categories
+                <svg id="drawer-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-5 h-5 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+              </button>
+              <ul id="drawer-categories-list" class="max-h-0 overflow-hidden transition-all duration-300 pl-4 space-y-4">
+                {categories.map((cat) => (
+                  <li class="pt-4"><a href="#botiga" class="text-lg text-gray-400 hover:text-toy-green transition-colors close-on-click block">{cat.titol}</a></li>
+                ))}
+              </ul>
+            </div>
+
+            <a href="#" class="hover:text-toy-green transition-colors">Blog</a>
+            <a href="#" class="hover:text-toy-green transition-colors">Contacte</a>
+        </nav>
+      </div>
     </div>
 
-    <!-- Contingut Principal -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-      <section class="mb-10 relative group rounded-3xl overflow-hidden shadow-sm h-[200px] sm:h-[400px]"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1200&q=80" alt="Hero" class="w-full h-full object-cover"/><div class="absolute inset-0 bg-black/10"></div><div class="absolute bottom-6 left-6 text-white"><h2 class="text-3xl sm:text-5xl font-bold mb-2 drop-shadow-md">Estiu Màgic</h2><button class="bg-white text-toy-dark font-bold py-2 px-6 rounded-full text-sm hover:bg-toy-green hover:text-white transition-colors">Descobrir</button></div></section>
-      <div class="flex flex-col md:flex-row gap-8">
+    <!-- CONTINGUT -->
+    <div class="max-w-[1600px] mx-auto px-6 sm:px-10 py-10">
+      <section class="mb-16 relative rounded-[2.5rem] overflow-hidden shadow-2xl h-[350px] sm:h-[550px] group">
+        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1600&q=80" alt="Hero" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[3000ms]" />
+        <div class="absolute inset-0 bg-gradient-to-r from-toy-dark/40 to-transparent"></div>
+        <div class="absolute bottom-12 left-12 text-white max-w-xl">
+          <h2 class="text-5xl sm:text-7xl font-bold mb-6 drop-shadow-xl leading-tight italic font-sans">Aprenem jugant</h2>
+          <button class="bg-white text-toy-dark font-bold py-5 px-12 rounded-2xl shadow-2xl hover:bg-toy-green hover:text-white transition-all transform hover:-translate-y-1">Veure Catàleg</button>
+        </div>
+      </section>
+
+      <div class="flex flex-col lg:flex-row gap-16">
         <Sidebar />
         <main class="flex-1">
-          <div class="md:hidden flex gap-3 overflow-x-auto pb-4 mb-6 scrollbar-hide">{["Fusta", "Puzles", "Educatius", "Peluixos", "Exterior"].map(cat => (<button class="whitespace-nowrap bg-toy-bg text-toy-dark px-4 py-2 rounded-full text-sm font-bold border border-transparent focus:border-toy-green focus:bg-white transition-colors">{cat}</button>))}</div>
-          <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">{categories.map((cat) => (<CategoryCard titol={cat.titol} descripcio={cat.descripcio} color={cat.color} imatge={cat.imatge}/>))}</section>
+          <section class="mb-24">
+            <h3 class="text-2xl font-bold text-toy-dark mb-12 flex items-center gap-6 italic uppercase tracking-[0.2em] text-sm opacity-30">Categories<span class="h-px bg-gray-100 flex-1"></span></h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-14 text-center">
+              {categories.map((cat) => (
+                <CategoryCard titol={cat.titol} color={cat.color} imatge={cat.imatge} />
+              ))}
+            </div>
+          </section>
+
           <section id="botiga">
-            <div class="flex justify-between items-center mb-6"><h3 class="text-2xl font-bold text-toy-dark">Novetats</h3></div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">{destacats.map((prod) => (<a href="/producte" class="group cursor-pointer"><div class="aspect-square rounded-2xl overflow-hidden bg-gray-50 mb-3 relative"><img src={prod.imatge} alt={prod.nom} class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /><span class="absolute top-2 left-2 bg-white/90 backdrop-blur text-[10px] font-bold px-2 py-1 rounded text-toy-dark">NEW</span></div><h4 class="font-bold text-toy-dark text-base">{prod.nom}</h4><p class="text-gray-500 text-sm">{prod.preu}</p></a>))}</div>
+            <div class="flex justify-between items-baseline mb-16">
+              <h3 class="text-4xl font-bold text-toy-dark italic">Novetats</h3>
+              <a href="#" class="text-sm font-bold text-toy-green hover:underline underline-offset-8">Tot el catàleg &rarr;</a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-14">
+              {destacats.map((prod) => (
+                <a href="/producte" class="group block">
+                  <div class="aspect-square rounded-[2.5rem] overflow-hidden bg-gray-50 mb-8 relative shadow-sm group-hover:shadow-2xl transition-all duration-700">
+                    <img src={prod.imatge} alt={prod.nom} class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
+                    <span class="absolute top-8 left-8 bg-white/90 backdrop-blur px-5 py-2 rounded-full text-[10px] font-black text-toy-dark shadow-sm uppercase italic tracking-widest">Nou</span>
+                  </div>
+                  <h4 class="font-bold text-toy-dark text-2xl group-hover:text-toy-green transition-colors mb-2">{prod.nom}</h4>
+                  <p class="text-gray-400 font-bold text-lg">{prod.preu}</p>
+                </a>
+              ))}
+            </div>
           </section>
         </main>
       </div>
     </div>
 
-    <!-- Footer Verd -->
-    <footer class="bg-toy-green text-white mt-20 pt-16 pb-24">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
-        <div><h3 class="text-2xl font-bold text-white lowercase mb-2">toystore</h3><p class="text-white/70">Joguines que inspiren.<br>Creativitat i aprenentatge.</p></div>
-        <div><h4 class="font-bold text-white mb-4">Contacte</h4><ul class="text-white/90 space-y-3"><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mt-0.5 text-white/70 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg><a href="#" class="hover:underline">Carrer de Sants, 123</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mt-0.5 text-white/70 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg><a href="#" class="hover:underline">93 123 45 67</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mt-0.5 text-white/70 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg><a href="#" class="hover:underline">hola@toystore.cat</a></li></ul></div>
-        <div><h4 class="font-bold text-white mb-4">Horari</h4><ul class="text-white/90 space-y-3"><li>Dilluns a Divendres: 10h - 20h</li><li>Dissabtes: 10h - 14h</li><li>Diumenges: Tancat</li></ul></div>
-        <div><h4 class="font-bold text-white mb-4">Segueix-nos</h4><div class="flex gap-5 font-bold"><a href="#" class="hover:underline">IG</a><a href="#" class="hover:underline">FB</a></div></div>
-      </div>
-      <div class="text-center text-xs text-white/50 mt-16">
-        © 2024 ToyStore | Disseny web per [El teu nom]
-      </div>
+    <!-- CORRECCIÓ: Footer compacte i Copyright realment centrat -->
+    <footer class="bg-toy-green text-white mt-10 pt-8 pb-6 w-full font-sans">
+        <div class="max-w-[1600px] mx-auto px-6 sm:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold text-white lowercase mb-2">Joguines Pardo</h3>
+            <p class="text-white/60 text-xs leading-relaxed max-w-xs italic">Especialistes en joc conscient i joguines de proximitat a Cerdanyola.</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3 uppercase tracking-widest text-[9px] opacity-50">Contacte</h4>
+            <ul class="text-white/80 space-y-1 text-xs">
+              <li>📍 Carrer de St. Ramon, 99</li>
+              <li>📞 936 91 74 52</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3 uppercase tracking-widest text-[9px] opacity-50">Horaris</h4>
+            <ul class="text-white/80 space-y-1 text-xs">
+              <li>Dl-Ds: 10:15-13:30 i 17:00-20:30</li>
+              <li>Diumenge: Tancat</li>
+            </ul>
+          </div>
+          <div class="flex flex-col items-center lg:items-start">
+            <a href="https://www.google.com/maps/place/Joguines+Pardo/@41.4907478,2.1381906,17z" target="_blank" class="block w-full h-24 relative rounded-xl overflow-hidden border border-white/10 shadow-lg group">
+              <div class="absolute -top-[85%] -left-[10%] w-[120%] h-[350%] pointer-events-none">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2990.284752538466!2d2.1356156766466946!3d41.49075189094038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4961b267703a7%3A0x569d5fa4083d64d7!2sJoguines%20Pardo!5e0!3m2!1sca!2ses!4v1715800000000!5m2!1sca!2ses" class="w-full h-full border-0 grayscale group-hover:grayscale-0 transition-all duration-700"></iframe>
+              </div>
+              <div class="absolute inset-0 z-10"></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="w-full text-center mt-8 pt-4 border-t border-white/5">
+          <p class="text-[9px] tracking-[0.3em] uppercase opacity-40">
+            © 2026 Joguines Pardo • Barcelona
+          </p>
+        </div>
     </footer>
 
-    <!-- BOTÓ WHATSAPP AMB ICONA FINAL I CORRECTA -->
+    <!-- BOTÓ WHATSAPP -->
     <a href="https://wa.me/34000000000" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 bg-[#25D366] text-white rounded-full p-3.5 shadow-xl hover:scale-110 transition-transform z-50">
-  		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
-   			<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-  		</svg>
-	</a>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
 
-    <!-- Script -->
     <script>
       const menuBtn = document.getElementById('menu-btn');
-      const closeBtn = document.getElementById('close-menu');
-      const menu = document.getElementById('mobile-menu');
-      const backdrop = document.getElementById('menu-backdrop');
-      function toggleMenu() { menu?.classList.toggle('-translate-x-full'); }
-      menuBtn?.addEventListener('click', toggleMenu);
-      closeBtn?.addEventListener('click', toggleMenu);
-      backdrop?.addEventListener('click', toggleMenu);
+      const closeMenu = document.getElementById('close-menu');
+      const menuDrawer = document.getElementById('menu-drawer');
+      const menuBackdrop = document.getElementById('menu-backdrop');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const categoriesBtn = document.getElementById('drawer-categories-btn');
+      const categoriesList = document.getElementById('drawer-categories-list');
+      const arrowIcon = document.getElementById('drawer-arrow');
+
+      function openMenu() {
+        if (mobileMenu && menuDrawer && menuBackdrop) {
+          mobileMenu.classList.remove('pointer-events-none');
+          menuBackdrop.classList.add('opacity-100', 'pointer-events-auto');
+          menuDrawer.classList.remove('-translate-x-full');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function hideMenu() {
+        if (mobileMenu && menuDrawer && menuBackdrop) {
+          menuDrawer.classList.add('-translate-x-full');
+          menuBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
+          setTimeout(() => {
+            mobileMenu.classList.add('pointer-events-none');
+            document.body.style.overflow = 'auto';
+          }, 500);
+        }
+      }
+
+      function toggleCategories() {
+        if (categoriesList && arrowIcon) {
+          if (categoriesList.style.maxHeight) {
+            categoriesList.style.maxHeight = "";
+            arrowIcon.classList.remove('rotate-180');
+          } else {
+            categoriesList.style.maxHeight = categoriesList.scrollHeight + "px";
+            arrowIcon.classList.add('rotate-180');
+          }
+        }
+      }
+
+      menuBtn?.addEventListener('click', openMenu);
+      closeMenu?.addEventListener('click', hideMenu);
+      menuBackdrop?.addEventListener('click', hideMenu);
+      categoriesBtn?.addEventListener('click', toggleCategories);
     </script>
+
   </body>
 </html>

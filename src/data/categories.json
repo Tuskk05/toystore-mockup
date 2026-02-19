@@ -1,17 +1,32 @@
 [
   {
     "id": 1,
-    "titol": "Joguines de Fusta",
-    "descripcio": "Sostenibilitat i tacte natural.",
+    "titol": "Fusta",
     "color": "bg-toy-green",
-    "imatge": "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=400&q=80"
+    "imatge": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=400&q=80"
   },
   {
     "id": 2,
-    "titol": "Puzles de Disseny",
-    "descripcio": "Peces úniques per pensar.",
+    "titol": "Puzles",
     "color": "bg-toy-blue",
-    "imatge": "https://lubiwood.com/wp-content/uploads/2021/04/Owl-wooden-jigsaw-puzzle-39-1.jpg"
-    
+    "imatge": "https://images.unsplash.com/photo-1587654780291-39c940483713?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": 3,
+    "titol": "Peluixos",
+    "color": "bg-[#E9C46A]",
+    "imatge": "https://images.unsplash.com/photo-1559440666-4477c282495d?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": 4,
+    "titol": "Educatius",
+    "color": "bg-[#E76F51]",
+    "imatge": "https://images.unsplash.com/photo-1618842676088-c4d48a6a7c9d?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": 5,
+    "titol": "Exterior",
+    "color": "bg-[#264653]",
+    "imatge": "https://images.unsplash.com/photo-1537655780520-1e392ead81f2?auto=format&fit=crop&w=400&q=80"
   }
 ]
