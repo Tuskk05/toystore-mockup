@@ -9,23 +9,24 @@ interface Props {
 const { titol, descripcio, color, imatge } = Astro.props;
 ---
 
-<article class={`${color} rounded-3xl p-6 flex items-center justify-between gap-4 shadow-sm hover:shadow-md transition-all group`}>
+<article class={`${color} rounded-3xl p-8 flex items-center justify-between gap-6 shadow-sm hover:shadow-md transition-all group h-64`}>
   
-  <div class="flex-1 text-white">
-    <h3 class="text-2xl font-bold mb-1 leading-tight">{titol}</h3>
-    <p class="text-white/90 text-sm mb-4 font-medium hidden sm:block">{descripcio}</p>
+  <div class="flex-1 text-white flex flex-col justify-center h-full items-start">
+    <h3 class="text-3xl font-bold mb-2 leading-tight">{titol}</h3>
+    <p class="text-white/90 text-sm mb-6 font-medium max-w-[200px]">{descripcio}</p>
     
-    <!-- ARA ÉS UN LINK QUE BAIXA A LA SECCIÓ #botiga -->
-    <a href="#botiga" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold py-2 px-4 rounded-full transition-colors backdrop-blur-sm inline-block">
-      Veure col·lecció
+    <!-- BOTÓ ESTIL "CLAY" COM A LA FOTO (Color terrós suau) -->
+    <a href="#botiga" class="bg-[#C88EA7] hover:bg-[#b07d93] text-white text-xs font-bold py-3 px-6 rounded-full transition-colors shadow-sm inline-block">
+      Més info
     </a>
   </div>
 
-  <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-2xl p-1 shadow-inner shrink-0 rotate-3 group-hover:rotate-6 transition-transform duration-300">
+  <!-- CAIXA BLANCA PER LA IMATGE -->
+  <div class="w-36 h-36 bg-white rounded-3xl p-3 shadow-sm shrink-0 rotate-2 group-hover:rotate-6 transition-transform duration-500 ease-out">
     <img 
       src={imatge} 
       alt={titol} 
-      class="w-full h-full object-cover rounded-xl"
+      class="w-full h-full object-cover rounded-2xl"
     />
   </div>
 
