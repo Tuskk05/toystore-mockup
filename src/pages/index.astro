@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'; 
 import CategoryCard from '../components/ProductCard.astro';
+import Sidebar from '../components/Sidebar.astro';
 import categories from '../data/categories.json';
 import destacats from '../data/destacats.json';
 ---
@@ -15,111 +16,154 @@ import destacats from '../data/destacats.json';
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
   </head>
   
-  <body class="antialiased pb-20 bg-white">
+  <body class="antialiased pb-20 bg-white text-toy-dark">
     
-    <!-- 1. FRANJA VERDA SUPERIOR (Announcement Bar) -->
+    <!-- 1. FRANJA SUPERIOR -->
     <div class="bg-toy-green text-white text-xs font-bold text-center py-2 px-4 tracking-wide">
-      ENVIAMENTS GRATUÏTS A PARTIR DE 50€ • NOVES JOGUINES DE FUSTA
+      ENVIAMENTS GRATUÏTS A PARTIR DE 50€ 🌿
     </div>
 
-    <!-- 2. HEADER PROFESSIONAL -->
-    <nav class="border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur-sm z-50">
-      <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
+    <!-- 2. HEADER -->
+    <nav class="border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur-sm z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex justify-between items-center">
         
-        <!-- LOGO (Esquerra) -->
-        <a href="#" class="text-3xl font-bold tracking-tight text-toy-green lowercase hover:opacity-80 transition-opacity">
-          toystore
-        </a>
+        <!-- Menú Hamburguesa (Mòbil) -->
+        <button id="menu-btn" class="md:hidden text-gray-600 p-2">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
 
-        <!-- MENÚ CENTRAL (Visible només en pantalles grans 'md') -->
-        <!-- Això imita exactament la foto de la tablet -->
+        <a href="#" class="text-3xl font-bold tracking-tight text-toy-green lowercase">toystore</a>
+
+        <!-- Menú Desktop -->
         <div class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-500">
-          <a href="#" class="text-toy-dark hover:text-toy-green transition-colors">Home</a>
+          <a href="#" class="text-toy-dark">Home</a>
           <a href="#botiga" class="hover:text-toy-green transition-colors">Shop</a>
           <a href="#" class="hover:text-toy-green transition-colors">Store</a>
           <a href="#" class="hover:text-toy-green transition-colors">Blog</a>
-          <a href="#" class="hover:text-toy-green transition-colors">Contact</a>
         </div>
 
-        <!-- ICONES DRETA (SVGs Reals) -->
-        <div class="flex items-center gap-5 text-gray-400">
-          <!-- Icona Lupa -->
-          <button class="hover:text-toy-green transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-            </svg>
-          </button>
-          
-          <!-- Icona Cistella -->
-          <button class="relative hover:text-toy-green transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-            </svg>
-            <!-- Boleta de notificació (color rosa suau com la foto) -->
-            <span class="absolute -top-1 -right-1 bg-red-300 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-          </button>
-
-          <!-- Menú Hamburguesa (Només Mòbil) -->
-          <button class="md:hidden text-gray-600">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-            </svg>
-          </button>
+        <div class="flex items-center gap-4 text-gray-400">
+          <span class="text-xl cursor-pointer hover:text-toy-green transition-colors">🔍</span>
+          <span class="text-xl relative cursor-pointer hover:text-toy-green transition-colors">
+            🛒<span class="absolute -top-1 -right-1 bg-[#C88EA7] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span>
+          </span>
         </div>
       </div>
     </nav>
 
-    <main class="max-w-6xl mx-auto px-6 py-8">
+    <!-- 3. MENÚ MÒBIL (Ocult per defecte) -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+      <!-- Fons fosc -->
+      <div class="absolute inset-0 bg-black/50" id="menu-backdrop"></div>
+      <!-- Contingut Blanc -->
+      <div class="relative bg-white w-3/4 h-full shadow-xl p-6 flex flex-col">
+        <button id="close-menu" class="self-end text-2xl text-gray-400 mb-8">✕</button>
+        <nav class="flex flex-col gap-6 text-xl font-bold text-gray-600">
+          <a href="#" class="text-toy-green">Home</a>
+          <a href="#botiga">Shop</a>
+          <a href="#">Categories</a>
+          <a href="#">Contacte</a>
+        </nav>
+        <div class="mt-auto bg-toy-bg p-4 rounded-xl">
+          <p class="text-sm text-center text-gray-500">📍 Carrer Major, 12<br>Barcelona</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTINGUT PRINCIPAL -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       
-      <!-- HERO IMAGE (Més neta, sense degradats foscos per assemblar-se a la foto) -->
-      <section class="mb-12 relative group rounded-3xl overflow-hidden shadow-sm">
-        <div class="w-full h-[400px] sm:h-[500px] relative bg-gray-50">
-          <img 
-            src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1200&q=80" 
-            alt="Hero Joguines" 
-            class="w-full h-full object-cover object-center"
-          />
+      <!-- HERO IMAGE -->
+      <section class="mb-10 relative group rounded-3xl overflow-hidden shadow-sm h-[200px] sm:h-[400px]">
+        <img 
+          src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1200&q=80" 
+          alt="Hero" 
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="absolute bottom-6 left-6 text-white">
+          <h2 class="text-3xl sm:text-5xl font-bold mb-2 drop-shadow-md">Estiu Màgic</h2>
+          <button class="bg-white text-toy-dark font-bold py-2 px-6 rounded-full text-sm hover:bg-toy-green hover:text-white transition-colors">Descobrir</button>
         </div>
       </section>
-      
-      <!-- GRID DE TARGETES (Estil Imatge Tablet) -->
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        {categories.map((cat) => (
-          <CategoryCard 
-            titol={cat.titol}
-            descripcio={cat.descripcio}
-            color={cat.color}
-            imatge={cat.imatge}
-          />
-        ))}
-      </section>
 
-      <!-- TÍTOL SECCIÓ BOTIGA -->
-      <section id="botiga" class="pt-4">
-        <div class="flex justify-between items-baseline mb-8 border-b border-gray-100 pb-4">
-          <h3 class="text-3xl font-bold text-toy-dark">Tendències</h3>
-          <a href="#" class="text-toy-green font-bold text-sm hover:underline">Veure tot</a>
-        </div>
+      <!-- ESTRUCTURA: SIDEBAR + GRID -->
+      <div class="flex flex-col md:flex-row gap-8">
+        
+        <!-- COLUMNA ESQUERRA: SIDEBAR -->
+        <Sidebar />
 
-        <!-- PRODUCTES -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {destacats.map((prod) => (
-            <div class="group cursor-pointer">
-              <div class="aspect-square rounded-2xl overflow-hidden bg-gray-50 mb-4 relative shadow-sm group-hover:shadow-md transition-all">
-                <img src={prod.imatge} alt={prod.nom} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <button class="absolute bottom-3 right-3 bg-white text-toy-dark rounded-full w-10 h-10 flex items-center justify-center shadow-lg hover:bg-toy-green hover:text-white transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                  </svg>
-                </button>
+        <!-- COLUMNA DRETA: CONTINGUT -->
+        <main class="flex-1">
+          
+          <!-- CATEGORIES MÒBIL (Scroll Horitzontal, només visible en mòbil) -->
+          <div class="md:hidden flex gap-3 overflow-x-auto pb-4 mb-6 scrollbar-hide">
+            {["Fusta", "Puzles", "Educatius", "Peluixos", "Exterior"].map(cat => (
+              <button class="whitespace-nowrap bg-toy-bg text-toy-dark px-4 py-2 rounded-full text-sm font-bold border border-transparent focus:border-toy-green focus:bg-white transition-colors">
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <!-- TARGETES DESTACADES -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+            {categories.map((cat) => (
+              <CategoryCard 
+                titol={cat.titol}
+                descripcio={cat.descripcio}
+                color={cat.color}
+                imatge={cat.imatge}
+              />
+            ))}
+          </section>
+
+          <!-- LLISTA DE PRODUCTES -->
+          <section id="botiga">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-2xl font-bold text-toy-dark">Novetats</h3>
+              <div class="flex gap-2">
+                <button class="p-2 hover:bg-gray-100 rounded-lg text-gray-400">Apps</button>
+                <button class="p-2 hover:bg-gray-100 rounded-lg text-gray-400">List</button>
               </div>
-              <h4 class="font-bold text-toy-dark text-lg truncate">{prod.nom}</h4>
-              <p class="text-toy-green font-semibold">{prod.preu}</p>
             </div>
-          ))}
-        </div>
-      </section>
 
-    </main>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+              {destacats.map((prod) => (
+                <div class="group cursor-pointer">
+                  <div class="aspect-square rounded-2xl overflow-hidden bg-gray-50 mb-3 relative">
+                    <img src={prod.imatge} alt={prod.nom} class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <!-- Etiqueta NEW -->
+                    <span class="absolute top-2 left-2 bg-white/90 backdrop-blur text-[10px] font-bold px-2 py-1 rounded text-toy-dark">NEW</span>
+                  </div>
+                  <h4 class="font-bold text-toy-dark text-base">{prod.nom}</h4>
+                  <p class="text-gray-500 text-sm">{prod.preu}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- SCRIPT PEL MENÚ MÒBIL -->
+    <script>
+      const menuBtn = document.getElementById('menu-btn');
+      const closeBtn = document.getElementById('close-menu');
+      const menu = document.getElementById('mobile-menu');
+      const backdrop = document.getElementById('menu-backdrop');
+
+      function toggleMenu() {
+		if(menu != null)
+        menu.classList.toggle('-translate-x-full');
+      }
+
+      menuBtn?.addEventListener('click', toggleMenu);
+      closeBtn?.addEventListener('click', toggleMenu);
+      backdrop?.addEventListener('click', toggleMenu);
+    </script>
+
   </body>
 </html>
