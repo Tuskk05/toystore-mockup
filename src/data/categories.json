@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "titol": "Joguines de Fusta",
+    "descripcio": "Sostenibilitat i tacte natural.",
+    "color": "bg-toy-green",
+    "imatge": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    "id": 2,
+    "titol": "Puzles de Disseny",
+    "descripcio": "Peces úniques per pensar.",
+    "color": "bg-toy-blue",
+    "imatge": "https://images.unsplash.com/photo-1587654780291-39c940483713?auto=format&fit=crop&w=400&q=80"
+  }
+]
