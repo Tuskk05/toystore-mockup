@@ -1,0 +1,61 @@
+<div id="estat-botiga" class="inline-flex items-center px-4 py-2 rounded-full font-bold text-sm bg-gray-200 text-gray-500 shadow-sm border border-gray-200">
+  <span class="relative flex h-3 w-3 mr-2">
+    <span id="ping-dot" class="hidden absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping"></span>
+    <span id="static-dot" class="relative inline-flex rounded-full h-3 w-3 bg-gray-400"></span>
+  </span>
+  <span id="text-estat">Carregant horari...</span>
+</div>
+
+<script>
+  function comprovarEstat() {
+    const ara = new Date();
+    const diaSetmana = ara.getDay(); 
+    const hora = ara.getHours();
+
+    // EXEMPLE: Dilluns (1) a Divendres (5), de 9h a 20h
+    const obertDies = [1, 2, 3, 4, 5]; 
+    const horaObertura = 9;
+    const horaTancament = 20;
+
+    const esDiaLaborable = obertDies.includes(diaSetmana);
+    const esHoraOberta = hora >= horaObertura && hora < horaTancament;
+
+    // Agafem els elements del HTML
+    const elementEstat = document.getElementById('estat-botiga');
+    const textEstat = document.getElementById('text-estat');
+    const pingDot = document.getElementById('ping-dot');
+    const staticDot = document.getElementById('static-dot');
+
+    // AQUÍ ESTÀ LA CORRECCIÓ:
+    // Comprovem que tots els elements existeixen abans de tocar-los.
+    // Si algun és null, sortim de la funció (return).
+    if (!elementEstat || !textEstat || !pingDot || !staticDot) {
+      return;
+    }
+
+    if (esDiaLaborable && esHoraOberta) {
+      // OBERT
+      elementEstat.className = "inline-flex items-center px-4 py-2 rounded-full font-bold text-sm bg-emerald-100 text-emerald-800 shadow-sm border border-emerald-200";
+      textEstat.textContent = `Obert ara (Tanquem a les ${horaTancament}:00h)`;
+      
+      staticDot.className = "relative inline-flex rounded-full h-3 w-3 bg-emerald-500";
+      
+      pingDot.className = "absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping";
+      pingDot.classList.remove('hidden');
+    } else {
+      // TANCAT
+      elementEstat.className = "inline-flex items-center px-4 py-2 rounded-full font-bold text-sm bg-red-100 text-red-800 shadow-sm border border-red-200";
+      textEstat.textContent = "Tancat ara mateix";
+      
+      staticDot.className = "relative inline-flex rounded-full h-3 w-3 bg-red-500";
+      
+      pingDot.classList.add('hidden');
+    }
+  }
+  
+  // Executar immediatament
+  comprovarEstat();
+  
+  // Executar cada minut (60000ms) per si canvia l'hora mentre mirem la web
+  setInterval(comprovarEstat, 60000);
+</script>

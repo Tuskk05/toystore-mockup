@@ -1,11 +1,52 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ProductCard from '../components/ProductCard.astro';
+import HorariStatus from '../components/HorariStatus.astro';
+import productes from '../data/productes.json';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Forn de Barri - Demo</title>
+  </head>
+  <body class="bg-gray-50 font-sans text-gray-900">
+    
+    <!-- HEADER -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <h1 class="text-2xl font-black tracking-tight text-gray-900 uppercase">
+          🍞 Forn del Barri
+        </h1>
+        <HorariStatus />
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-4xl font-bold mb-4">Pa artesà, com el d'abans</h2>
+        <p class="text-lg text-gray-600">Elaborat cada matinada al nostre obrador amb farines de proximitat.</p>
+      </div>
+      
+      <!-- LLISTA DE PRODUCTES -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {productes.map((producte) => (
+          <ProductCard 
+            nom={producte.nom}
+            preu={producte.preu}
+            descripcio={producte.descripcio}
+            imatge={producte.imatge}
+          />
+        ))}
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-12 mt-12">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <p class="opacity-75">© 2024 Forn del Barri. Creat per Estudiant Informàtic.</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
